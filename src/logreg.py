@@ -7,22 +7,31 @@ import numpy as np
 
 def sigmoid(z):
     """Logistic function: 1 / (1 + e^(-z))."""
-    raise NotImplementedError
+    return 1 / (1 + np.exp(-z))
 
 
 def compute_cost(X, y, w, b, *argv):
     """Average logistic loss over the m rows of X."""
-    raise NotImplementedError
+    m = X.shape[0]
+    f = sigmoid(X @ w + b)
+    f = np.clip(f, 1e-12, 1 - 1e-12)
+    return -np.mean(y * np.log(f) + (1 - y) * np.log(1 - f))
 
 
 def compute_cost_reg(X, y, w, b, lambda_=1):
     """Logistic loss plus the L2 penalty lambda_ / (2m) * sum(w^2)."""
-    raise NotImplementedError
+    m = X.shape[0]
+    return compute_cost(X, y, w, b) + lambda_ / (2*m) * np.sum(w**2)
 
 
 def compute_gradient_reg(X, y, w, b, lambda_=1):
     """Gradient of compute_cost_reg. Returns dj_db, dj_dw."""
-    raise NotImplementedError
+    m = X.shape[0]
+    f = sigmoid(X @ w + b)
+    err = f - y
+    dj_dw = X.T @ err / m + (lambda_ / m) * w
+    dj_db = np.mean(err)
+    return dj_db, dj_dw
 
 
 def gradient_descent(X, y, w_in, b_in, cost_function, gradient_function, alpha, num_iters, lambda_, verbose=True):
@@ -44,9 +53,9 @@ def gradient_descent(X, y, w_in, b_in, cost_function, gradient_function, alpha, 
 
 def predict_proba(X, w, b):
     """Probability of the positive class (RA) for each row of X."""
-    raise NotImplementedError
+    return sigmoid(X @ w + b)
 
 
 def predict(X, w, b):
     """0/1 predictions with a cutoff of 0.5."""
-    raise NotImplementedError
+    return (predict_proba(X, w, b) >= 0.5).astype(int)
