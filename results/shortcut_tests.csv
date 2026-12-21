@@ -1,0 +1,6 @@
+test,data,people,mean AUC,lowest,highest
+A. Bacteria,known age and sex,2039,0.766,0.734,0.809
+B. Age and sex alone,known age and sex,2039,0.726,0.698,0.745
+C1. Age alone,women aged 40-69,859,0.595,0.494,0.689
+C2. Bacteria,women aged 40-69,859,0.743,0.714,0.768
+D. New hospitals,"train Beijing, test Henan/Shanxi/Guangdong",263,0.655,0.655,0.655
