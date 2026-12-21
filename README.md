@@ -18,8 +18,8 @@ I split the data 80/20 five times so that there was a fairer performance, so tha
 
 I chose lambda by testing values of 1, 10, and 100 for lambda and picked the one with the highest score (lambda = 100) for the mean AUC.
 
-The shortcut tests determined which features actually matter to predicting RA and how much.
-
+For the shortcut tests, I tested what the mean AUC score is when using just bacteria, age and sex alone, age alone (for women aged 40-69), bacteria (for women aged 40-69), and data from hospitals not used.  
+These tests were important to determine which features actually matter to predicting RA and by how much. They were also able to check if bacteria is able to predict RA without the shortcuts of age and sex.
 ## Results
 ![alt text](image.png)
 
@@ -47,5 +47,5 @@ We cannot check diet and medicines (only recorded for RA patients), which can al
 ## Credit
 Li and others, “A Comprehensive Dataset on Microbiome Dynamics in Rheumatoid Arthritis from a Large-Scale Cohort Study”, Scientific Data, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC11806058/
 
-Supervised Machine Learning: Regression and Classification (Andrew Ng's Coursera course)
+Supervised Machine Learning: Regression and Classification (Prof. Andrew Ng's Coursera course)
 
